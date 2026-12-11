@@ -12,7 +12,7 @@ A data frame of 2107 rows and 16 variables, adapted from the NHANES III dataset.
  \item{sex}{Sex of the subject. A factor variable with levels \code{Male} and \code{Female}. The original variable name in the NHANES III dataset is \code{HSSEX}.}
  \item{race}{Race of the subject. A factor variable with levels \code{White}, \code{Black}, and \code{Other}. The original variable name in the NHANES III dataset is \code{DMARACER}.}
  \item{ethnicity}{Ethnicity of the subject. A factor variable with levels \code{Mexican-American}, \code{Other Hispanic}, and \code{Not Hispanic}. The original variable name in the NHANES III dataset is \code{DMAETHNR}.}
- \item{race_ethinicity}{Combined race–ethnicity classification. A factor variable with levels \code{Non-Hispanic White}, \code{Non-Hispanic Black}, \code{Mexican-American}, and \code{Other}. The original variable name in the NHANES III dataset is \code{DMARETHN}.}
+ \item{race_ethnicity}{Combined race–ethnicity classification. A factor variable with levels \code{Non-Hispanic White}, \code{Non-Hispanic Black}, \code{Mexican-American}, and \code{Other}. The original variable name in the NHANES III dataset is \code{DMARETHN}.}
  \item{head_circumference_cm}{Head circumference, in centimetres. Numeric. The original variable name in the NHANES III dataset is \code{BMPHEAD}.}
  \item{recumbent_length_cm}{Recumbent length, in centimetres. Numeric. The original variable name in the NHANES III dataset is \code{BMPRECUM}.}
  \item{first_subscapular_skinfold_mm}{First subscapular skinfold thickness, in millimetres. Numeric. The original variable name in the NHANES III dataset is \code{BMPSB1}.}

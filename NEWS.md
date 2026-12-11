@@ -1,3 +1,9 @@
+# vismi 1.0.1
+### Improvements
+- Added `verbose` argument to `vismi_overimp()` (default `FALSE`) to control whether the extra-missingness and masking pattern breakdown messages are printed, consistent with `vismi()`.
+### Bug Fix
+- Fixed Typo in variable name `race_ethnicity` in `newborn.rda`, `imp_newborn.rda` and `imp_nhanes3.rda`.
+
 # vismi 1.0.0
 ### New Features
 - Support plot aesthetic parameters changed by users

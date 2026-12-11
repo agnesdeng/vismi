@@ -57,6 +57,7 @@
 #'     \item{\code{grid_minor_linewidth}}{Minor grid line width (default 0.2).}
 #'   }
 #' @param seed An integer specifying the random seed for reproducibility. Default is 2025.
+#' @param verbose A logical value indicating whether to print extra information. Default is FALSE.
 #' @param ... Additional arguments to customize the plots, such as position, point_size, linewidth, alpha, xlim, ylim, boxpoints, width.
 #' @return An \code{overimp_plot} object displaying the overimputation plots for training and test data (if users set \code{test_ratio > 0} in the \code{overimp()} function.)
 #' @export
@@ -67,7 +68,7 @@
 #'                   xgb.params = list(nthread = 2))
 #'   vismi_overimp(obj = obj, x = "head_circumference_cm", num_plot = "cv")
 #' }
-vismi_overimp <- function(obj, x = NULL, y = NULL, z = NULL, m = NULL, imp_idx = NULL, integerAsFactor = FALSE, title = "auto", subtitle = "auto", num_plot = "cv", fac_plot = "cv", train_color_pal = NULL, test_color_pal = NULL, stack_y = FALSE, diag_color = NULL, gg_style = list(), seed = 2025, ...) {
+vismi_overimp <- function(obj, x = NULL, y = NULL, z = NULL, m = NULL, imp_idx = NULL, integerAsFactor = FALSE, title = "auto", subtitle = "auto", num_plot = "cv", fac_plot = "cv", train_color_pal = NULL, test_color_pal = NULL, stack_y = FALSE, diag_color = NULL, gg_style = list(), seed = 2025, verbose = FALSE, ...) {
   # checking
   if (!inherits(obj, "overimp")) stop("Object must be of class 'overimp'")
 
@@ -100,12 +101,16 @@ vismi_overimp <- function(obj, x = NULL, y = NULL, z = NULL, m = NULL, imp_idx =
     }
     vars_masked <- union(train_masked, test_masked)
 
-    cli::cli_inform("Extra missing values (p = {p}) were added to the following variables: {.var {vars_masked}}")
-    cli::rule()
+    if (isTRUE(verbose)) {
+      cli::cli_inform("Extra missing values (p = {p}) were added to the following variables: {.var {vars_masked}}")
+      cli::rule()
+    }
   } else {
     vars_with_p <- paste0(extra_vars, "=", p, collapse = ", ")
-    cli::cli_inform("Extra missing values were added to the following variables before overimputation: {vars_with_p}")
-    cli::rule()
+    if (isTRUE(verbose)) {
+      cli::cli_inform("Extra missing values were added to the following variables before overimputation: {vars_with_p}")
+      cli::rule()
+    }
 
     if (!any(vars %in% extra_vars)) {
       cli::cli_abort(c(
@@ -125,12 +130,14 @@ vismi_overimp <- function(obj, x = NULL, y = NULL, z = NULL, m = NULL, imp_idx =
     )
   }
 
-  cli::cli_h2("Breakdown of extra missingness combinations (training data)")
-  print(.overimp_mask_pattern(obj$params$trainNA_loc, vars))
+  if (isTRUE(verbose)) {
+    cli::cli_h2("Breakdown of extra missingness combinations (training data)")
+    print(.overimp_mask_pattern(obj$params$trainNA_loc, vars))
 
-  if (!is.null(obj$params$testNA_loc)) {
-    cli::cli_h2("Breakdown of extra missingness combinations (test data)")
-    print(.overimp_mask_pattern(obj$params$testNA_loc, vars))
+    if (!is.null(obj$params$testNA_loc)) {
+      cli::cli_h2("Breakdown of extra missingness combinations (test data)")
+      print(.overimp_mask_pattern(obj$params$testNA_loc, vars))
+    }
   }
 
 

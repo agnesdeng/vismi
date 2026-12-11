@@ -53,3 +53,5 @@ dev
 docs
 **/.quarto/
 .positai
+revision
+claude.md

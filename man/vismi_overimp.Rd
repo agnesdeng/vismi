@@ -22,6 +22,7 @@ vismi_overimp(
   diag_color = NULL,
   gg_style = list(),
   seed = 2025,
+  verbose = FALSE,
   ...
 )
 }
@@ -99,6 +100,8 @@ defaults). Valid keys:
 }}
 
 \item{seed}{An integer specifying the random seed for reproducibility. Default is 2025.}
+
+\item{verbose}{A logical value indicating whether to print extra information. Default is FALSE.}
 
 \item{...}{Additional arguments to customize the plots, such as position, point_size, linewidth, alpha, xlim, ylim, boxpoints, width.}
 }
