@@ -54,4 +54,5 @@ docs
 **/.quarto/
 .positai
 revision
-claude.md
+CLAUDE.md
+DESIGN.md
